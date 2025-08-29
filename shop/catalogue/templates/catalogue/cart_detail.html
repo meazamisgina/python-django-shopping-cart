@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Cart - My Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1E293B; 
+            background: linear-gradient(to bottom right, #EFF6FF, #ECFDF5); 
+        }
+        .btn-primary {
+            background-color: #10B981; 
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #059669;
+            transform: scale(1.05);
+        }
+        .btn-remove {
+            background-color: #EF4444; 
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-remove:hover {
+            background-color: #DC2626;
+            transform: scale(1.05);
+        }
+        .focus-ring:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #3B82F6; 
+        }
+        .cart-item-image {
+            border-radius: 0.25rem;
+        }
+        .cart-item-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem; 
+        }
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        @media (max-width: 640px) {
+            .cart-card {
+                max-width: 28rem; 
+            }
+            .cart-item-details {
+                gap: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-4xl md:max-w-5xl mx-auto bg-white rounded-lg shadow-lg p-8 border border-blue-100/50 cart-card">
+        <h1 class="text-center text-4xl font-bold mb-8 text-blue-900 tracking-wide">Your Cart</h1>
+
+        {% if cart_items %}
+        <ul class="space-y-6">
+            {% for item in cart_items %}
+            <li class="border-b border-blue-200/50 pb-4 flex items-center gap-4">
+                {% if item.product.image_url %}
+                    <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}" class="h-16 w-16 object-cover object-center cart-item-image" loading="lazy" />
+                {% else %}
+                    <div class="h-16 w-16 flex items-center justify-center bg-gradient-to-br from-blue-100 to-emerald-100 text-emerald-500 text-sm font-medium rounded-sm">
+                        No Image
+                    </div>
+                {% endif %}
+                <div class="flex-1 flex items-center justify-between gap-8">
+                    <div class="cart-item-details">
+                        <h2 class="text-lg font-semibold text-blue-900">{{ item.product.name }}</h2>
+                        <p class="text-base font-medium text-gray-800">Ksh {{ item.product.price }} x {{ item.quantity }}</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <form method="post" action="{% url 'remove_from_cart' item.id %}" class="flex justify-end">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-remove text-white font-medium px-4 py-1 rounded shadow-md focus-ring text-sm" aria-label="Remove {{ item.product.name }} from cart">
+                                Remove
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="mt-8 text-right text-xl font-bold text-gray-800 tracking-wide">
+            Total: Ksh {{ total }}
+        </div>
+
+        {% else %}
+        <p class="text-center text-lg text-gray-600 italic">Your cart is empty.</p>
+        {% endif %}
+
+        <div class="mt-8 text-center">
+            <a href="{% url 'product_list' %}" class="inline-block btn-primary text-white font-medium py-3 px-8 rounded-lg shadow-md focus-ring text-base" aria-label="Continue shopping">
+                Continue Shopping
+            </a>
+        </div>
+    </div>
+</body>
+</html>

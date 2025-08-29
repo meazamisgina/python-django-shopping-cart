@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ product.name }} - My Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1E293B; 
+            background: linear-gradient(to bottom right, #EFF6FF, #ECFDF5); 
+        }
+        .btn-primary {
+            background-color: #10B981; 
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #059669;
+            transform: scale(1.05);
+        }
+        .focus-ring:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #3B82F6; 
+        }
+        .product-image {
+            border-radius: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+        .product-image:hover {
+            transform: scale(1.02); 
+        }
+        @media (max-width: 640px) {
+            .product-image-container {
+                height: 16rem; 
+            }
+            .product-card {
+                max-width: 28rem; 
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-8xl md:max-w-10xl mx-auto bg-white p-8 rounded-lg shadow-lg border border-blue-100/50 text-center product-card">
+        <div class="h-96 w-full overflow-hidden mb-4 product-image-container">
+            {% if product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="w-full h-full object-cover object-center product-image" loading="lazy" />
+            {% else %}
+                <div class="flex items-center justify-center h-full bg-gradient-to-br from-blue-100 to-emerald-100 text-emerald-500 text-base font-medium">
+                    No Image Available
+                </div>
+            {% endif %}
+        </div>
+
+        <h1 class="text-4xl font-bold mb-3 text-blue-900 line-clamp-2">{{ product.name }}</h1>
+
+        <p class="text-gray-600 mb-4 text-base md:text-lg line-clamp-4 shadow-sm">{{ product.description }}</p>
+
+        <p class="text-xl font-bold mb-3 text-gray-800">Price: Ksh {{ product.price }}</p>
+
+        <form method="post" action="{% url 'add_to_cart' product.id %}" class="mb-4">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary text-white font-medium py-2 px-8 rounded-lg shadow-md focus-ring text-base" aria-label="Add {{ product.name }} to cart">
+                Add to Cart
+            </button>
+        </form>
+
+        <a href="{% url 'cart_detail' %}" class="inline-block text-blue-700 hover:text-blue-900 font-medium hover:underline focus-ring text-base" aria-label="View shopping cart">
+            View Cart
+        </a>
+    </div>
+</body>
+</html>

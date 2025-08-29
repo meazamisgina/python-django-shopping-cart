@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add Product - My Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1E293B; 
+            background: linear-gradient(to bottom right, #EFF6FF, #ECFDF5); 
+        }
+        .btn-primary {
+            background-color: #10B981; 
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #059669; 
+            transform: scale(1.05);
+        }
+        .btn-cancel {
+            background-color: #ef4444;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-cancel:hover {
+            background-color: #b91c1c;
+            transform: scale(1.05);
+        }
+        .focus-ring:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #3B82F6; 
+        }
+        label {
+            font-weight: 600;
+            color: #1E293B;
+        }
+        input, textarea {
+            background-color: #F9FAFB; 
+            border: 2px solid #CBD5E1; 
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            border-color: #3B82F6; 
+            box-shadow: 0 0 6px rgba(59, 130, 246, 0.5);
+        }
+
+        textarea#id_description, textarea[name="description"] {
+            min-height: 3.5rem !important;
+            max-height: 7rem !important;
+        }
+        @media (max-width: 640px) {
+            .form-card {
+                max-width: 28rem; 
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-4xl md:max-w-5xl mx-auto bg-white p-8 rounded-lg shadow-lg border border-blue-100/50 form-card">
+        <h1 class="text-center text-4xl font-bold mb-8 text-blue-900 tracking-wide">Add Product</h1>
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="flex flex-col">
+                    <label for="{{ field.id_for_label }}" class="mb-2 text-lg">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ field.errors.as_text }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div class="text-center flex justify-center gap-4">
+                <button type="submit" class="btn-primary text-white font-medium py-3 px-8 rounded-lg shadow-md focus-ring text-base" aria-label="Save product">
+                    Save
+                </button>
+                <a href="{% url 'product_list' %}" class="btn-cancel text-white font-medium py-3 px-8 rounded-lg shadow-md focus-ring text-base" aria-label="Cancel and go back">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
